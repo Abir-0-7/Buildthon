@@ -27,12 +27,18 @@ module.exports = async (req, res) => {
     if (a === 'state') {
       const ts = await docs();
       const s = { deadline: DEADLINE, now: Date.now(), role: me && { t: me.t, name: me.name, id: me.id }, results: await db.get('results'), judges: JUDGES,
-        teams: ts.map(t => ({ id: t.id, name: t.name, leader: t.leader, members: t.members, claimed: !!t.d.ph, status: status(t.d), late: !!(t.d.at && t.d.at > DEADLINE) })) };
+        teams: ts.map(t => {
+          // The leader's name is the first-time sign-in check, so it is only sent to the organizer and to the team itself.
+          // Everyone else sees one alphabetical list of people.
+          const own = me && (me.t === 'admin' || (me.t === 'team' && me.id === t.id));
+          return { id: t.id, name: t.name, people: [t.leader, ...t.members].sort((x, y) => x.localeCompare(y)), ...(own ? { leader: t.leader, members: t.members } : {}),
+            claimed: !!t.d.ph, status: status(t.d), late: !!(t.d.at && t.d.at > DEADLINE) };
+        }) };
       s.stats = { submitted: ts.filter(t => t.d.at).length, total: ts.length };
       if (me && me.t === 'team') s.me = pub((ts.find(t => t.id === me.id) || {}).d || {});
       if (me && (me.t === 'judge' || me.t === 'admin')) s.subs = Object.fromEntries(ts.filter(t => t.d.at).map(t => [t.id, pub(t.d)]));
       if (me && me.t === 'judge') { const d = (await db.get('scores:' + me.id)) || {}; s.myMarks = d.marks || {}; s.myNotes = d.notes || {}; }
-      if (me && me.t === 'admin') { const sc = await allScores(); s.board = calc(ts, sc); const ok = new Set(ts.filter(t => t.d.at).map(t => t.id)); s.prog = JUDGES.map(j => ({ name: j.name, n: Object.keys(((sc.find(x => x.id === j.id) || {}).marks) || {}).filter(k => ok.has(k)).length })); }
+      if (me && me.t === 'admin') { const sc = await allScores(); s.board = calc(ts, sc); const ok = new Set(ts.filter(t => t.d.at).map(t => t.id)); s.prog = JUDGES.map(j => ({ id: j.id, hon: j.hon, name: j.name, n: Object.keys(((sc.find(x => x.id === j.id) || {}).marks) || {}).filter(k => ok.has(k)).length })); }
       return out(200, s);
     }
     if (req.method !== 'POST') return out(405, { error: 'POST required' });

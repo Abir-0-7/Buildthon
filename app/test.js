@@ -10,20 +10,22 @@ const call = async (action, body, ck = cookie) => {
 };
 (async () => {
   let r = await call('state', null, ''); assert.equal(r.data.teams.length, 9); assert.equal(r.data.judges.length, 2);
+  assert.ok(r.data.teams.every(t => !t.leader && t.people.length >= 2), 'public state must not reveal the leader');
+  assert.deepEqual(r.data.judges.map(j => j.hon), ['Sir', 'Madam']);
   r = await call('team-login', { teamId: 't_edunova', leader: 'wrong', pin: '1234' }, ''); assert.equal(r.status, 401);
   r = await call('team-login', { teamId: 't_edunova', leader: 'tyaba akter', pin: '1234' }); assert.equal(r.status, 200);
   r = await call('team-save', { prob: '3.1', link: '', user: 'students' }); assert.equal(r.status, 200);
   r = await call('team-save', { link: '', submit: true }); assert.equal(r.status, 400);
   r = await call('team-save', { prob: '3.1', link: 'https://partyrock.aws/u/x', submit: true }); assert.ok(r.data.at);
   r = await call('team-login', { teamId: 't_edunova', pin: 'nope1' }, ''); assert.equal(r.status, 401);
-  r = await call('state'); assert.equal(r.data.me.prob, '3.1'); assert.ok(!r.data.me.ph); assert.equal(r.data.stats.submitted, 1);
+  r = await call('state'); assert.equal(r.data.teams.find(t => t.id === 't_edunova').leader, 'Tyaba Akter'); assert.ok(!r.data.teams.find(t => t.id === 't_spicy').leader); assert.equal(r.data.me.prob, '3.1'); assert.ok(!r.data.me.ph); assert.equal(r.data.stats.submitted, 1);
   r = await call('judge-login', { judgeId: 'j_zarin', code: 'bad' }, ''); assert.equal(r.status, 401);
   r = await call('judge-login', { judgeId: 'j_zarin', code: 'judge1' }); assert.equal(r.status, 200);
   r = await call('judge-save', { teamId: 't_edunova', marks: [20, 99, 15, 20, 10, 10], note: 'good' }); assert.deepEqual(r.data.marks, [20, 25, 15, 20, 10, 10]);
   r = await call('judge-save', { teamId: 't_spicy', marks: [1] }); assert.equal(r.status, 404);
   r = await call('publish', {}); assert.equal(r.status, 403);
   r = await call('admin-login', { password: 'adminpw' }); assert.equal(r.status, 200);
-  r = await call('state'); assert.equal(r.data.board[0].name, 'EduNova'); assert.equal(r.data.board[0].avg, 100);
+  r = await call('state'); assert.equal(r.data.prog[0].hon, 'Sir'); assert.equal(r.data.teams.find(t => t.id === 't_spicy').leader, 'Pritom Pal'); assert.equal(r.data.board[0].name, 'EduNova'); assert.equal(r.data.board[0].avg, 100);
   r = await call('publish', {}); r = await call('state', null, ''); assert.equal(r.data.results.rows[0].name, 'EduNova'); assert.ok(!r.data.subs);
   r = await call('reset-team', { id: 't_edunova', what: 'all' }); r = await call('state');
   assert.equal(r.data.results, null); assert.equal(r.data.board[0].avg, 0); assert.equal(r.data.prog[0].n + r.data.prog[1].n, 0); assert.equal(r.data.stats.submitted, 0);
