@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Solving Local Problems with Generative AI on AWS</title>
+<meta name="description" content="Event site for the AWS Student Builder Group onsite build day at Port City International University: schedule, submissions, judging and results.">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#17202e;--mu:#5b6678;--ac:#5b3df5;--ac2:#eee9ff;--bd:#dfe3ec;--ok:#0a7d47;--bad:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10131a;--card:#1a1f2b;--tx:#eef1f7;--mu:#9aa5b8;--ac:#9b87ff;--ac2:#272048;--bd:#2c3445;--ok:#4cd68d;--bad:#ff7b6b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10131a;--card:#1a1f2b;--tx:#eef1f7;--mu:#9aa5b8;--ac:#9b87ff;--ac2:#272048;--bd:#2c3445;--ok:#4cd68d;--bad:#ff7b6b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(135deg,#3b1fd1,#8a3ffc);color:#fff;padding:28px 16px 22px;text-align:center}
+header h1{margin:0 0 4px;font-size:clamp(24px,5vw,38px)}header p{margin:2px 0;opacity:.92}header h1{font-size:clamp(22px,4.5vw,32px)}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+nav button{flex:none;border:0;background:none;color:var(--mu);font:600 15px inherit;font-family:inherit;padding:8px 14px;border-radius:99px;cursor:pointer}
+nav button.on{background:var(--ac2);color:var(--ac)}
+main{max-width:860px;margin:0 auto;padding:16px}section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:0 0 14px}
+h2{margin:0 0 8px;font-size:20px}h3{margin:14px 0 6px;font-size:16px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.f{background:var(--ac2);border-radius:12px;padding:12px}.f b{display:block;font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
+.cd{font-size:clamp(26px,6vw,40px);font-weight:800;color:var(--ac);font-variant-numeric:tabular-nums}
+.btn{display:inline-block;border:0;background:var(--ac);color:#fff;font:600 15px inherit;font-family:inherit;padding:10px 18px;border-radius:10px;cursor:pointer;margin:4px 6px 4px 0}
+.btn.s{background:var(--ac2);color:var(--ac)}.btn:disabled{opacity:.5}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--bd);vertical-align:top}
+.tw{overflow-x:auto}label{display:block;font-size:13px;font-weight:600;margin:10px 0 3px;color:var(--mu)}
+input,select,textarea{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:9px;padding:9px}
+textarea{min-height:64px;resize:vertical}.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sc{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.sc input{padding:7px}
+.m{color:var(--mu);font-size:14px}.ok{color:var(--ok)}.bad{color:var(--bad)}.tag{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--ac2);color:var(--ac)}
+.p1{background:var(--ac2)}ul{margin:6px 0;padding-left:20px}
+@media(max-width:520px){.r2{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1>Solving Local Problems with Generative AI on AWS</h1><p>AWS Student Builder Group · Port City International University</p></header>
+<nav id="nav"><button data-t="home" class="on">Home</button><button data-t="part">Participant</button><button data-t="judge">Judge</button><button data-t="res">Results</button><button data-t="adm">Organizer</button></nav>
+<main>
+<div id="warn" class="card bad" hidden></div>
+
+<section id="s-home" class="on">
+<div class="card"><h2 id="cdl">Event countdown</h2><div class="cd" id="cd">…</div><p class="m" id="cds"></p>
+<button class="btn" data-go="part">Join as participant</button><button class="btn s" data-go="judge">Join as judge</button></div>
+<div class="card"><h2>Event details</h2><div class="g">
+<div class="f"><b>Date</b>Saturday, 19 December 2026</div><div class="f"><b>Check-in</b>9:30 AM</div><div class="f"><b>Kickoff</b>10:00 AM</div>
+<div class="f"><b>Build time</b>10:15 AM – 1:15 PM (3 hours)</div><div class="f"><b>Venue</b>D building, room 202L, PCIU</div><div class="f"><b>Results</b>About 4:30 PM</div></div>
+<h3>Schedule</h3><div class="tw"><table><tr><td>9:30 AM</td><td>Check-in</td></tr><tr><td>10:00 AM</td><td>Kickoff, rules, problem statements</td></tr><tr><td>10:15 AM – 1:15 PM</td><td>Build time</td></tr><tr><td>1:15 PM</td><td><b>Submission deadline</b>: app link and design note</td></tr><tr><td>1:15 – 2:00 PM</td><td>Lunch break</td></tr><tr><td>2:00 PM onward</td><td>3-minute pitches and live demos</td></tr><tr><td>About 4:30 PM</td><td>Results</td></tr></table></div>
+<p class="m">Times may move by a few minutes. Organizers will confirm at check-in.</p></div>
+<div class="card"><h2>How it works</h2><ul><li><b>Teams:</b> pick a real user and problem, build a generative AI tool in PartyRock (partyrock.aws), then create your team on the Participant tab (team name and a PIN), then submit the public app link and your design note before <b>1:15 PM</b>.</li><li><b>Judges:</b> open the Judge tab, enter the judge code, and give marks to each team.</li><li><b>Results:</b> the organizer publishes the ranking here once judging is done.</li></ul>
+<h3>Rules</h3><ul><li>Start building only after kickoff. One app per team.</li><li>No real personal data (phone or ID numbers) in your app or note.</li><li>Your app must be public and shared. Test the link in a private window.</li><li>Late submissions lose 10 points. Lab PCs are available; bringing a laptop is optional.</li></ul></div>
+<div class="card"><h2>How you are judged (100 points)</h2><div class="tw"><table id="crit"></table></div></div>
+<div class="card"><h2>Problem statements</h2><div id="probs"></div><p class="m">Choose one, or propose your own within a track. Full details are handed out at kickoff.</p></div>
+<div class="card"><h2>Questions?</h2><p>Abir, Student Builder Group Lead · <a href="mailto:abir909814@gmail.com">abir909814@gmail.com</a></p></div>
+</section>
+
+<section id="s-part">
+<div class="card" id="plogin"><h2>Participant: your team</h2><p class="m">First time: enter your team name, leader’s name and choose a PIN (4+ characters) to create your team space. Next time, sign in with the same team name and PIN. Keep the PIN safe, it protects your submission. Saves after 1:15 PM count as late.</p>
+<div class="r2"><div><label for="tn">Team name</label><input id="tn" list="tl" autocomplete="off"><datalist id="tl"></datalist></div><div><label for="tlead">Team leader’s name</label><input id="tlead"></div></div>
+<label for="tpin">Team PIN</label><input id="tpin" type="password" autocomplete="current-password"><button class="btn" id="tgo">Continue</button> <span id="tmsg" class="bad"></span></div>
+<div class="card" id="pf" hidden><h2 id="pft"></h2><p class="m" id="pfs"></p><div id="pfields"></div>
+<h3>Tests (3 to 5 realistic inputs, including one bad input)</h3><div id="ptests"></div>
+<h3>Before you submit</h3><p class="m">App is public and shared · disclaimer visible · no personal data · pitch rehearsed</p>
+<button class="btn" id="psave">Submit / update</button><button class="btn s lo">Sign out</button><span id="pmsg" class="m"></span></div>
+</section>
+
+<section id="s-judge">
+<div class="card" id="jgate"><h2>Judge access</h2><p class="m">Enter your name and the judge code given by the organizer.</p><div class="r2"><div><label for="jn">Your name</label><input id="jn"></div><div><label for="jc">Judge code</label><input id="jc" type="password"></div></div><button class="btn" id="jgo">Enter</button> <span id="jmsg" class="bad"></span></div>
+<div id="jbody" hidden><div class="card"><h2>Score the teams</h2><p class="m">Open each team’s app link and design note, then score. Use whole numbers within each maximum. <button class="btn s lo">Sign out</button></p></div><div id="jlist"></div></div>
+</section>
+
+<section id="s-res"><div class="card"><h2>Results</h2><div id="rbody" class="m">Results will appear here after judging is finished.</div></div></section>
+
+<section id="s-adm">
+<div class="card" id="agate"><h2>Organizer sign in</h2><label for="apw">Password</label><input id="apw" type="password"><button class="btn" id="ago">Sign in</button> <span id="amsg" class="bad"></span></div>
+<div class="card" id="apanel" hidden><h2>Organizer panel</h2><p class="m" id="ajc"></p><h3>Live scoreboard (private)</h3><div class="tw" id="abody"></div>
+<button class="btn" id="apub">Publish results</button><button class="btn s" id="aunp">Hide results</button><button class="btn s lo">Sign out</button> <span class="m" id="ams"></span></div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KO=Date.UTC(2026,11,19,4,0);let DL=Date.UTC(2026,11,19,7,15);
+const CR=[['Problem and user fit',20],['Working solution and usefulness',25],['Use of generative AI on AWS',15],['Safety and responsibility',20],['Testing',10],['Pitch and submission',10]];
+const PR=[['Climate and Agriculture',['Farm advice in simple Bangla','Disaster warnings people can act on','Price and storage help for small sellers']],['Cybersecurity and Responsible AI',['Spot the scam message','Check before you share','A safe assistant with clear limits']],['Education',['Bangla study partner','Quiz and grading helper for teachers','Answers from long course notes']]];
+const FD=[['user','Who is the user?'],['feature','Key feature'],['widgets','PartyRock widgets used'],['prompt','Key prompt (summary)'],['wont','What the tool will not do'],['disc','Disclaimer shown'],['risk','What could go wrong']];
+const REG=['EduNova','PCIU_NULL','Neural Nexus 34','kiso_parina_vai','BONGBONDHU','AETHRIX'];
+let S={},myMarks={},jkey='',fillId=null;
+const fmt=t=>new Date(t).toLocaleString('en-GB',{timeZone:'Asia/Dhaka',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+const safe=u=>/^https:\/\//.test(u||'')?u:'';
+async function api(a,body){const r=await fetch('/api/'+a,{method:body?'POST':'GET',headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Error '+r.status);return j}
+function tab(t){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='s-'+t));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));scrollTo(0,0)}
+$('#nav').onclick=e=>{if(e.target.dataset.t)tab(e.target.dataset.t)};
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>tab(b.dataset.go));
+$('#crit').innerHTML='<tr><th>Criterion</th><th>Points</th></tr>'+CR.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td></tr>`).join('');
+$('#probs').innerHTML=PR.map((t,i)=>`<h3>Track ${i+1}: ${t[0]}</h3><ul>${t[1].map((p,j)=>`<li>${i+1}.${j+1} ${p}</li>`).join('')}</ul>`).join('');
+$('#tl').innerHTML=REG.map(n=>`<option value="${n}">`).join('');
+$('#pfields').innerHTML=`<label>Problem chosen</label><select id="f_prob">${PR.map((t,i)=>t[1].map((p,j)=>`<option>${i+1}.${j+1} ${p}</option>`).join('')).join('')}<option>Our own problem</option></select><label>Team members</label><input id="f_mem"><label>PartyRock app link (public, https)</label><input id="f_link" placeholder="https://partyrock.aws/u/…">`+FD.map(f=>`<label>${f[1]}</label><textarea id="f_${f[0]}"></textarea>`).join('');
+$('#ptests').innerHTML=[0,1,2,3,4].map(i=>`<div class="r2"><div><label>Test ${i+1} input</label><input id="ti${i}"></div><div><label>What the tool did / what you changed</label><input id="to${i}"></div></div>`).join('');
+function tick(){const n=Date.now();let l,t;if(n<KO){l='Kickoff in';t=KO-n}else if(n<DL){l='Submission deadline in';t=DL-n}else{l='Submissions closed';t=0}
+ $('#cdl').textContent=l;const s=Math.floor(t/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
+ $('#cd').textContent=t?(d?d+'d ':'')+h+'h '+String(m).padStart(2,'0')+'m '+String(s%60).padStart(2,'0')+'s':'Deadline passed';
+ $('#cds').textContent=n<KO?'Check-in from 9:30 AM, kickoff 10:00 AM, 19 December.':'Deadline: 1:15 PM, 19 December (Bangladesh time).'}
+tick();setInterval(tick,1000);
+
+async function load(){try{S=await api('state');DL=S.deadline||DL;$('#warn').hidden=true;render()}catch(e){$('#warn').hidden=false;$('#warn').textContent='Could not reach the server. Check your connection and refresh.'}}
+function render(){const r=S.role&&S.role.t;
+ $('#plogin').hidden=r==='team';$('#pf').hidden=r!=='team';$('#jgate').hidden=r==='judge';$('#jbody').hidden=r!=='judge';$('#agate').hidden=r==='admin';$('#apanel').hidden=r!=='admin';
+ if(r==='team'&&S.me&&fillId!==S.me.id){fillId=S.me.id;const d=S.me;$('#pft').textContent=d.name;
+  $('#f_prob').value=d.prob||$('#f_prob').options[0].value;$('#f_mem').value=d.mem||'';$('#f_link').value=d.link||'';FD.forEach(f=>$('#f_'+f[0]).value=d[f[0]]||'');
+  for(let i=0;i<5;i++){const t=(d.tests||[])[i]||['',''];$('#ti'+i).value=t[0];$('#to'+i).value=t[1]}
+  $('#pfs').textContent=d.at?'Last saved '+fmt(d.at)+(d.at>DL?' (late)':''):'Not submitted yet.'}
+ if(r!=='team')fillId=null;
+ if(r==='judge'){if(!jkey)myMarks=S.myMarks||{};drawJudge()}else jkey='';
+ if(r==='admin')drawAdm();drawRes()}
+document.querySelectorAll('.lo').forEach(b=>b.onclick=async()=>{await api('logout',{}).catch(()=>{});S={};jkey='';fillId=null;await load()});
+$('#tgo').onclick=async()=>{try{await api('team-login',{name:$('#tn').value,lead:$('#tlead').value,pin:$('#tpin').value});$('#tmsg').textContent='';$('#tpin').value='';await load()}catch(e){$('#tmsg').textContent=e.message}};
+$('#psave').onclick=async()=>{const d={prob:$('#f_prob').value,mem:$('#f_mem').value,link:$('#f_link').value.trim(),tests:[0,1,2,3,4].map(i=>[$('#ti'+i).value,$('#to'+i).value])};FD.forEach(f=>d[f[0]]=$('#f_'+f[0]).value);
+ try{const r=await api('team-save',d);$('#pmsg').textContent='Saved at '+fmt(r.at)+(r.late?' (late: 10 points lost)':'');$('#pmsg').className='ok';$('#pfs').textContent='Last saved '+fmt(r.at)}catch(e){$('#pmsg').textContent=e.message;$('#pmsg').className='bad'}};
+$('#jgo').onclick=async()=>{try{await api('judge-login',{name:$('#jn').value,code:$('#jc').value});$('#jmsg').textContent='';$('#jc').value='';jkey='';await load()}catch(e){$('#jmsg').textContent=e.message}};
+function drawJudge(){const k=S.teams.filter(t=>t.at).map(t=>t.id).join();if(k===jkey)return;jkey=k;
+ $('#jlist').innerHTML=S.teams.length?S.teams.filter(t=>t.at).map(t=>{const m=myMarks[t.id]||[];return `<div class="card" data-id="${E(t.id)}"><h3 style="margin-top:0">${E(t.name)} <span class="tag">${E(t.prob)}</span>${t.at>DL?' <span class="tag bad">late</span>':''}</h3>
+ <p class="m">${safe(t.link)?`<a href="${E(t.link)}" target="_blank" rel="noopener noreferrer">Open app</a>`:'No link'} · Leader: ${E(t.lead)} · Saved ${fmt(t.at)}</p>
+ <details><summary>Design note</summary><div class="m">${FD.map(f=>`<p><b>${f[1]}:</b> ${E(t[f[0]])}</p>`).join('')}<p><b>Tests:</b></p><ul>${(t.tests||[]).filter(x=>x[0]||x[1]).map(x=>`<li>${E(x[0])} → ${E(x[1])}</li>`).join('')}</ul></div></details>
+ <div class="sc">${CR.map((c,i)=>`<div><label>${c[0]} (max ${c[1]})</label><input type="number" min="0" max="${c[1]}" value="${m[i]??''}"></div>`).join('')}</div>
+ <p><button class="btn">Save marks</button> <b class="tt">${m.length?m.reduce((a,b)=>a+b,0)+' / 100':''}</b> <span class="m ms"></span></p></div>`}).join('')||'<div class="card m">No team has submitted yet. This list refreshes by itself.</div>':'<div class="card m">No team has submitted yet. Reload later.</div>'}
+$('#jlist').onclick=async e=>{if(e.target.tagName!=='BUTTON')return;const c=e.target.closest('.card'),id=c.dataset.id;
+ try{const r=await api('judge-save',{teamId:id,marks:[...c.querySelectorAll('input')].map(x=>+x.value||0)});myMarks[id]=r.marks;
+  c.querySelectorAll('input').forEach((x,i)=>x.value=r.marks[i]);c.querySelector('.tt').textContent=r.marks.reduce((a,b)=>a+b,0)+' / 100';c.querySelector('.ms').textContent='Saved'}
+ catch(er){c.querySelector('.ms').textContent=er.message}};
+function drawRes(){const r=S.results;if(!r||!r.rows){$('#rbody').className='m';$('#rbody').textContent='Results will appear here after judging is finished.';return}
+ $('#rbody').className='';$('#rbody').innerHTML=`<div class="tw"><table><tr><th>#</th><th>Team</th><th>Problem</th><th>Score</th></tr>${r.rows.map((x,i)=>`<tr class="${i<3?'p1':''}"><td>${i<3?['🥇','🥈','🥉'][i]:i+1}</td><td><b>${E(x.name)}</b></td><td>${E(x.prob)}</td><td>${x.total}${x.late?' <span class="m">(late −10)</span>':''}</td></tr>`).join('')}</table></div><p class="m">Average of judges’ marks out of 100. Published ${fmt(r.at)}.</p>`}
+function drawAdm(){$('#ajc').textContent=S.judges+' judge(s) have scored so far. Judge code and password are set in the server settings.';
+ $('#abody').innerHTML=`<table><tr><th>Team</th><th>Judges</th><th>Avg</th><th>Late</th><th>Total</th><th></th></tr>${(S.board||[]).map(x=>`<tr><td>${E(x.name)}</td><td>${x.n}/${S.judges}</td><td>${x.avg}</td><td>${x.late?'−10':'—'}</td><td><b>${x.total}</b></td><td><button class="btn s" data-del="${E(x.id)}">Reset</button></td></tr>`).join('')||'<tr><td colspan="6" class="m">No teams yet.</td></tr>'}</table>`}
+$('#abody').onclick=async e=>{const id=e.target.dataset.del;if(id&&confirm('Delete this team and its submission?')){await api('delete-team',{id}).catch(er=>alert(er.message));load()}};
+$('#ago').onclick=async()=>{try{await api('admin-login',{password:$('#apw').value});$('#amsg').textContent='';$('#apw').value='';await load()}catch(e){$('#amsg').textContent=e.message}};
+$('#apub').onclick=async()=>{try{await api('publish',{});$('#ams').textContent='Results published.';load()}catch(e){$('#ams').textContent=e.message}};
+$('#aunp').onclick=async()=>{try{await api('unpublish',{});$('#ams').textContent='Results hidden.';load()}catch(e){$('#ams').textContent=e.message}};
+load();setInterval(()=>{if(!document.hidden)load()},15000);
+</script></body></html>

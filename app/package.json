@@ -1,0 +1,9 @@
+{
+  "name": "partyrock-build-day",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Event site: team submissions, judge scoring and results",
+  "scripts": { "dev": "vercel dev", "test": "node test.js" },
+  "dependencies": { "@upstash/redis": "^1.34.0" },
+  "engines": { "node": ">=18" }
+}
