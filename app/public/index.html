@@ -1,137 +1,139 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Solving Local Problems with Generative AI on AWS</title>
-<meta name="description" content="Event site for the AWS Student Builder Group onsite build day at Port City International University: schedule, submissions, judging and results.">
+<title>Build Day · AWS Student Builder Group, PCIU</title>
+<meta name="description" content="Onsite build day: schedule, team submissions, judging and live results. AWS Student Builder Group, Port City International University.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236d4aff'/%3E%3Cpath d='M9 22V10h7a4 4 0 010 8h-4' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f7fb;--card:#fff;--tx:#17202e;--mu:#5b6678;--ac:#5b3df5;--ac2:#eee9ff;--bd:#dfe3ec;--ok:#0a7d47;--bad:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10131a;--card:#1a1f2b;--tx:#eef1f7;--mu:#9aa5b8;--ac:#9b87ff;--ac2:#272048;--bd:#2c3445;--ok:#4cd68d;--bad:#ff7b6b;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#10131a;--card:#1a1f2b;--tx:#eef1f7;--mu:#9aa5b8;--ac:#9b87ff;--ac2:#272048;--bd:#2c3445;--ok:#4cd68d;--bad:#ff7b6b;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{background:linear-gradient(135deg,#3b1fd1,#8a3ffc);color:#fff;padding:28px 16px 22px;text-align:center}
-header h1{margin:0 0 4px;font-size:clamp(24px,5vw,38px)}header p{margin:2px 0;opacity:.92}header h1{font-size:clamp(22px,4.5vw,32px)}
-nav{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
-nav button{flex:none;border:0;background:none;color:var(--mu);font:600 15px inherit;font-family:inherit;padding:8px 14px;border-radius:99px;cursor:pointer}
-nav button.on{background:var(--ac2);color:var(--ac)}
-main{max-width:860px;margin:0 auto;padding:16px}section{display:none}section.on{display:block}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:0 0 14px}
-h2{margin:0 0 8px;font-size:20px}h3{margin:14px 0 6px;font-size:16px}
-.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
-.f{background:var(--ac2);border-radius:12px;padding:12px}.f b{display:block;font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
-.cd{font-size:clamp(26px,6vw,40px);font-weight:800;color:var(--ac);font-variant-numeric:tabular-nums}
-.btn{display:inline-block;border:0;background:var(--ac);color:#fff;font:600 15px inherit;font-family:inherit;padding:10px 18px;border-radius:10px;cursor:pointer;margin:4px 6px 4px 0}
-.btn.s{background:var(--ac2);color:var(--ac)}.btn:disabled{opacity:.5}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--bd);vertical-align:top}
-.tw{overflow-x:auto}label{display:block;font-size:13px;font-weight:600;margin:10px 0 3px;color:var(--mu)}
-input,select,textarea{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:9px;padding:9px}
-textarea{min-height:64px;resize:vertical}.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.sc{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.sc input{padding:7px}
-.m{color:var(--mu);font-size:14px}.ok{color:var(--ok)}.bad{color:var(--bad)}.tag{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--ac2);color:var(--ac)}
-.p1{background:var(--ac2)}ul{margin:6px 0;padding-left:20px}
-@media(max-width:520px){.r2{grid-template-columns:1fr}}
+:root{--bg:#f5f6fa;--sf:#fff;--sf2:#f0f1f7;--tx:#121826;--mu:#667085;--bd:#e4e7ee;--ac:#6d4aff;--ac2:#efeaff;--ok:#12a150;--ok2:#e4f7ec;--wn:#c77700;--wn2:#fff3dd;--er:#d92d20;--er2:#fde8e6;--sh:0 1px 2px rgba(16,24,40,.05),0 4px 16px rgba(16,24,40,.04);color-scheme:light;box-sizing:border-box}
+@media(prefers-color-scheme:dark){:root{--bg:#0c0f16;--sf:#151a24;--sf2:#1c2230;--tx:#eef1f7;--mu:#98a2b3;--bd:#262d3c;--ac:#a08bff;--ac2:#241d4a;--ok:#4cd68d;--ok2:#10301f;--wn:#f5b84a;--wn2:#33260b;--er:#ff8a7d;--er2:#3a1613;--sh:none;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--ac)}h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.02em}h2{font-size:22px}h3{font-size:16px}p{margin:0}
+.app{display:grid;grid-template-columns:244px minmax(0,1fr);min-height:100vh}
+.sb{position:sticky;top:0;height:100vh;background:var(--sf);border-right:1px solid var(--bd);padding:18px 14px;display:flex;flex-direction:column;gap:4px}
+.br{display:flex;gap:10px;align-items:center;padding:4px 8px 18px;font-weight:800;letter-spacing:-.02em}.br i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#5b3df5,#a04bff);display:grid;place-items:center;color:#fff;font-style:normal;font-size:16px}.br small{display:block;font-weight:500;color:var(--mu);font-size:12px;letter-spacing:0}
+.nv{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;color:var(--mu);font-weight:600;font-size:14px;text-decoration:none;border:0;background:none;width:100%;cursor:pointer;font-family:inherit}
+.nv svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.nv:hover{background:var(--sf2);color:var(--tx)}.nv.on{background:var(--ac2);color:var(--ac)}
+.sp{flex:1}.me{border-top:1px solid var(--bd);padding:12px 8px 0;font-size:13px}.me b{display:block}.me span{color:var(--mu)}
+main{padding:28px clamp(16px,3vw,40px) 60px;max-width:1120px;width:100%}
+.hero{background:linear-gradient(135deg,#4a2fe0,#8a3ffc 60%,#c04bff);color:#fff;border-radius:20px;padding:clamp(20px,4vw,38px);display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:center;box-shadow:var(--sh)}
+.hero h1{font-size:clamp(26px,4.2vw,40px);font-weight:800;margin:12px 0 8px}.hero p{opacity:.92;max-width:46ch}
+.pill{display:inline-block;background:rgba(255,255,255,.18);padding:4px 12px;border-radius:99px;font-size:12px;font-weight:600}
+.cdb{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:18px;text-align:center}.cdb small{opacity:.85;font-weight:600;display:block}.cd{font-size:clamp(28px,4.4vw,42px);font-weight:800;font-variant-numeric:tabular-nums;margin:4px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{border:0;background:var(--ac);color:#fff;font:600 14px Inter,system-ui,sans-serif;padding:10px 18px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform .05s,opacity .15s}.btn:active{transform:scale(.98)}.btn:disabled{opacity:.5;cursor:default}
+.btn.w{background:#fff;color:#4a2fe0}.btn.g{background:rgba(255,255,255,.18);color:#fff}.btn.s{background:var(--sf2);color:var(--tx)}.btn.d{background:var(--er2);color:var(--er)}.btn.sm{padding:6px 12px;font-size:13px}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0}.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-bottom:14px}
+.cd2,.card{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:18px;box-shadow:var(--sh)}.card{margin-bottom:14px}.g2 .card,.g4 .cd2{margin:0}
+.st b{display:block;font-size:28px;font-weight:800;letter-spacing:-.02em}.st span{color:var(--mu);font-size:13px;font-weight:500}
+.bar{height:8px;border-radius:99px;background:var(--sf2);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#6d4aff,#b04bff);border-radius:99px;transition:width .4s}
+.tl{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:14px}.tl div{padding-top:14px;border-top:3px solid var(--bd);font-size:13px;color:var(--mu)}.tl b{display:block;color:var(--tx);font-size:14px}.tl .dn{border-color:var(--ok)}.tl .nw{border-color:var(--ac)}.tl .nw b{color:var(--ac)}.tl .nw::after{content:"Now";font-size:11px;font-weight:700;background:var(--ac2);color:var(--ac);padding:1px 8px;border-radius:99px;margin-top:4px;display:inline-block}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--sf2);color:var(--mu);white-space:nowrap}.chip.ok{background:var(--ok2);color:var(--ok)}.chip.wn{background:var(--wn2);color:var(--wn)}.chip.er{background:var(--er2);color:var(--er)}.chip.ac{background:var(--ac2);color:var(--ac)}
+.th{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px;flex-wrap:wrap}.th p{color:var(--mu);margin-top:4px}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}.tc{display:flex;flex-direction:column;gap:10px;margin:0}
+.av{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:700;flex:none}.tc .h{display:flex;gap:12px;align-items:center;justify-content:space-between}.tc .h>div:first-child{display:flex;gap:12px;align-items:center;min-width:0}.tc .h b{overflow-wrap:anywhere}.mu{color:var(--mu);font-size:13px}
+ul.l{margin:6px 0 0;padding-left:18px}.l li{margin:3px 0}
+.crit{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;margin:9px 0;font-size:14px}.crit .bar{grid-column:1/-1}
+.seg{display:inline-flex;background:var(--sf2);padding:4px;border-radius:12px;gap:2px;margin-bottom:18px}.seg button{border:0;background:none;color:var(--mu);font:600 14px Inter,system-ui,sans-serif;padding:8px 18px;border-radius:9px;cursor:pointer}.seg .on{background:var(--sf);color:var(--tx);box-shadow:var(--sh)}
+.auth{max-width:480px;margin:0 auto}label{display:block;font-size:13px;font-weight:600;margin:14px 0 5px}
+input,select,textarea{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);outline-offset:-1px;border-color:transparent}textarea{min-height:76px;resize:vertical}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hint{color:var(--mu);font-size:13px;margin-top:6px}
+.ck{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.ck span{font-size:12px;padding:2px 9px;border-radius:99px;background:var(--sf2);color:var(--mu)}.ck .y{background:var(--ok2);color:var(--ok)}
+.bb{position:sticky;bottom:12px;background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:12px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 8px 30px rgba(16,24,40,.18)}.bb .sp{flex:1;min-width:10px}
+.jw{display:grid;grid-template-columns:270px minmax(0,1fr);gap:14px;align-items:start}.jl{display:flex;flex-direction:column;gap:8px}.ji{border:1px solid var(--bd);background:var(--sf);border-radius:12px;padding:12px;cursor:pointer;text-align:left;font:inherit;color:inherit;display:flex;justify-content:space-between;gap:8px;align-items:center}.ji.on{border-color:var(--ac);background:var(--ac2)}
+.sl{display:grid;grid-template-columns:1fr 52px;gap:4px 12px;align-items:center;margin:12px 0}.sl label{margin:0}.sl input[type=range]{grid-column:1;padding:0;accent-color:var(--ac);height:28px;border:0;background:none}.sl output{font-weight:700;text-align:right;grid-row:1/3;grid-column:2}
+.tot{font-size:34px;font-weight:800;letter-spacing:-.03em}
+.nt{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.nt div{background:var(--sf2);border-radius:10px;padding:10px 12px;font-size:14px}.nt b{display:block;font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em;padding:8px 10px;border-bottom:1px solid var(--bd)}td{padding:11px 10px;border-bottom:1px solid var(--bd);vertical-align:middle}tr:last-child td{border:0}
+.pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:12px;align-items:end;margin-bottom:18px}.pb{background:var(--sf);border:1px solid var(--bd);border-radius:16px 16px 0 0;padding:16px 10px;text-align:center}.pb .m{font-size:34px}.pb b{display:block;overflow-wrap:anywhere}.pb .sc{font-size:24px;font-weight:800;color:var(--ac)}.p1{min-height:210px;background:linear-gradient(180deg,var(--ac2),var(--sf))}.p2{min-height:170px}.p3{min-height:140px}
+.em{text-align:center;padding:40px 10px;color:var(--mu)}.em .big{font-size:42px}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:20;display:flex;flex-direction:column;gap:8px;align-items:center}#toast div{background:#121826;color:#fff;padding:10px 18px;border-radius:12px;font-weight:600;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.3)}#toast .e{background:var(--er);color:#fff}
+.sk{height:120px;border-radius:16px;background:linear-gradient(90deg,var(--sf2),var(--sf),var(--sf2));background-size:200% 100%;animation:sh 1.2s infinite;margin-bottom:14px}@keyframes sh{to{background-position:-200% 0}}
+@media(max-width:860px){.app{display:block}.sb{position:fixed;inset:auto 0 0 0;top:auto;height:auto;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:10;border-right:0;border-top:1px solid var(--bd);justify-content:space-around;gap:0}.br,.sp,.me{display:none}.nv{flex-direction:column;gap:2px;font-size:11px;padding:6px 4px;text-align:center;justify-content:center}main{padding-bottom:96px}.hero{grid-template-columns:1fr}.tl{grid-template-columns:repeat(2,1fr)}.jw{grid-template-columns:1fr}.jl{flex-direction:row;overflow-x:auto}.ji{min-width:210px}.pod{grid-template-columns:1fr}.p1,.p2,.p3{min-height:0}.r2{grid-template-columns:1fr}.bb{bottom:76px}}
 </style></head><body>
-<header><h1>Solving Local Problems with Generative AI on AWS</h1><p>AWS Student Builder Group · Port City International University</p></header>
-<nav id="nav"><button data-t="home" class="on">Home</button><button data-t="part">Participant</button><button data-t="judge">Judge</button><button data-t="res">Results</button><button data-t="adm">Organizer</button></nav>
-<main>
-<div id="warn" class="card bad" hidden></div>
-
-<section id="s-home" class="on">
-<div class="card"><h2 id="cdl">Event countdown</h2><div class="cd" id="cd">…</div><p class="m" id="cds"></p>
-<button class="btn" data-go="part">Join as participant</button><button class="btn s" data-go="judge">Join as judge</button></div>
-<div class="card"><h2>Event details</h2><div class="g">
-<div class="f"><b>Date</b>Saturday, 19 December 2026</div><div class="f"><b>Check-in</b>9:30 AM</div><div class="f"><b>Kickoff</b>10:00 AM</div>
-<div class="f"><b>Build time</b>10:15 AM – 1:15 PM (3 hours)</div><div class="f"><b>Venue</b>D building, room 202L, PCIU</div><div class="f"><b>Results</b>About 4:30 PM</div></div>
-<h3>Schedule</h3><div class="tw"><table><tr><td>9:30 AM</td><td>Check-in</td></tr><tr><td>10:00 AM</td><td>Kickoff, rules, problem statements</td></tr><tr><td>10:15 AM – 1:15 PM</td><td>Build time</td></tr><tr><td>1:15 PM</td><td><b>Submission deadline</b>: app link and design note</td></tr><tr><td>1:15 – 2:00 PM</td><td>Lunch break</td></tr><tr><td>2:00 PM onward</td><td>3-minute pitches and live demos</td></tr><tr><td>About 4:30 PM</td><td>Results</td></tr></table></div>
-<p class="m">Times may move by a few minutes. Organizers will confirm at check-in.</p></div>
-<div class="card"><h2>How it works</h2><ul><li><b>Teams:</b> pick a real user and problem, build a generative AI tool in PartyRock (partyrock.aws), then create your team on the Participant tab (team name and a PIN), then submit the public app link and your design note before <b>1:15 PM</b>.</li><li><b>Judges:</b> open the Judge tab, enter the judge code, and give marks to each team.</li><li><b>Results:</b> the organizer publishes the ranking here once judging is done.</li></ul>
-<h3>Rules</h3><ul><li>Start building only after kickoff. One app per team.</li><li>No real personal data (phone or ID numbers) in your app or note.</li><li>Your app must be public and shared. Test the link in a private window.</li><li>Late submissions lose 10 points. Lab PCs are available; bringing a laptop is optional.</li></ul></div>
-<div class="card"><h2>How you are judged (100 points)</h2><div class="tw"><table id="crit"></table></div></div>
-<div class="card"><h2>Problem statements</h2><div id="probs"></div><p class="m">Choose one, or propose your own within a track. Full details are handed out at kickoff.</p></div>
-<div class="card"><h2>Questions?</h2><p>Abir, Student Builder Group Lead · <a href="mailto:abir909814@gmail.com">abir909814@gmail.com</a></p></div>
-</section>
-
-<section id="s-part">
-<div class="card" id="plogin"><h2>Participant: your team</h2><p class="m">First time: enter your team name, leader’s name and choose a PIN (4+ characters) to create your team space. Next time, sign in with the same team name and PIN. Keep the PIN safe, it protects your submission. Saves after 1:15 PM count as late.</p>
-<div class="r2"><div><label for="tn">Team name</label><input id="tn" list="tl" autocomplete="off"><datalist id="tl"></datalist></div><div><label for="tlead">Team leader’s name</label><input id="tlead"></div></div>
-<label for="tpin">Team PIN</label><input id="tpin" type="password" autocomplete="current-password"><button class="btn" id="tgo">Continue</button> <span id="tmsg" class="bad"></span></div>
-<div class="card" id="pf" hidden><h2 id="pft"></h2><p class="m" id="pfs"></p><div id="pfields"></div>
-<h3>Tests (3 to 5 realistic inputs, including one bad input)</h3><div id="ptests"></div>
-<h3>Before you submit</h3><p class="m">App is public and shared · disclaimer visible · no personal data · pitch rehearsed</p>
-<button class="btn" id="psave">Submit / update</button><button class="btn s lo">Sign out</button><span id="pmsg" class="m"></span></div>
-</section>
-
-<section id="s-judge">
-<div class="card" id="jgate"><h2>Judge access</h2><p class="m">Enter your name and the judge code given by the organizer.</p><div class="r2"><div><label for="jn">Your name</label><input id="jn"></div><div><label for="jc">Judge code</label><input id="jc" type="password"></div></div><button class="btn" id="jgo">Enter</button> <span id="jmsg" class="bad"></span></div>
-<div id="jbody" hidden><div class="card"><h2>Score the teams</h2><p class="m">Open each team’s app link and design note, then score. Use whole numbers within each maximum. <button class="btn s lo">Sign out</button></p></div><div id="jlist"></div></div>
-</section>
-
-<section id="s-res"><div class="card"><h2>Results</h2><div id="rbody" class="m">Results will appear here after judging is finished.</div></div></section>
-
-<section id="s-adm">
-<div class="card" id="agate"><h2>Organizer sign in</h2><label for="apw">Password</label><input id="apw" type="password"><button class="btn" id="ago">Sign in</button> <span id="amsg" class="bad"></span></div>
-<div class="card" id="apanel" hidden><h2>Organizer panel</h2><p class="m" id="ajc"></p><h3>Live scoreboard (private)</h3><div class="tw" id="abody"></div>
-<button class="btn" id="apub">Publish results</button><button class="btn s" id="aunp">Hide results</button><button class="btn s" id="acsv">Download CSV</button><button class="btn s lo">Sign out</button> <span class="m" id="ams"></span></div></section>
-</main>
+<div class="app"><aside class="sb" id="sb"></aside><main id="v"><div class="sk"></div><div class="sk"></div></main></div><div id="toast"></div>
 <script>
 const $=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KO=Date.UTC(2026,11,19,4,0);let DL=Date.UTC(2026,11,19,7,15);
+const D=(h,m=0)=>Date.UTC(2026,11,19,h,m);let DL=D(7,15);
+const PH=[['Check-in','9:30 AM',D(3,30)],['Kickoff','10:00 AM',D(4)],['Build time','10:15 AM',D(4,15)],['Submit and lunch','1:15 PM',D(7,15)],['Pitches','2:00 PM',D(8)],['Results','4:30 PM',D(10,30)]];
 const CR=[['Problem and user fit',20],['Working solution and usefulness',25],['Use of generative AI on AWS',15],['Safety and responsibility',20],['Testing',10],['Pitch and submission',10]];
 const PR=[['Climate and Agriculture',['Farm advice in simple Bangla','Disaster warnings people can act on','Price and storage help for small sellers']],['Cybersecurity and Responsible AI',['Spot the scam message','Check before you share','A safe assistant with clear limits']],['Education',['Bangla study partner','Quiz and grading helper for teachers','Answers from long course notes']]];
-const FD=[['user','Who is the user?'],['feature','Key feature'],['widgets','PartyRock widgets used'],['prompt','Key prompt (summary)'],['wont','What the tool will not do'],['disc','Disclaimer shown'],['risk','What could go wrong']];
-const REG=['EduNova','PCIU_NULL','Neural Nexus 34','kiso_parina_vai','BONGBONDHU','AETHRIX'];
-let S={},myMarks={},jkey='',fillId=null;
+const FD=[['user','Who is the user?','A rice farmer in Satkania who reads only Bangla…'],['feature','Key feature','What does the tool do in one or two lines?'],['widgets','PartyRock widgets used','Text Input, Dropdown, AI Output…'],['prompt','Key prompt (summary)','The instruction that makes the tool useful and safe'],['wont','What the tool will not do','Limits you wrote into the prompt'],['disc','Disclaimer shown','The text users see'],['risk','What could go wrong','Bad input, wrong advice, misuse…']];
+const IC={home:'M3 11l9-8 9 8v10a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z',users:'M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2M10 11a4 4 0 100-8 4 4 0 000 8zM21 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8',trophy:'M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0zM17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3',edit:'M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z',check:'M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11',shield:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',login:'M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3',out:'M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9'};
+const ic=n=>`<svg viewBox="0 0 24 24"><path d="${IC[n]}"/></svg>`;
+const COL=['#6d4aff','#0ea5e9','#f97316','#10b981','#ec4899','#8b5cf6','#14b8a6','#ef4444','#f59e0b'];
+let S=null,route=(location.hash.slice(2)||'home'),role='team',selTeam='',sel='',wcache=null;
 const fmt=t=>new Date(t).toLocaleString('en-GB',{timeZone:'Asia/Dhaka',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
-const safe=u=>/^https:\/\//.test(u||'')?u:'';
+const sum=a=>a.reduce((x,y)=>x+y,0),ini=n=>n.replace(/[^A-Za-z0-9 ]/g,'').split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'T';
 async function api(a,body){const r=await fetch('/api/'+a,{method:body?'POST':'GET',headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Error '+r.status);return j}
-function tab(t){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='s-'+t));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));scrollTo(0,0)}
-$('#nav').onclick=e=>{if(e.target.dataset.t)tab(e.target.dataset.t)};
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>tab(b.dataset.go));
-$('#crit').innerHTML='<tr><th>Criterion</th><th>Points</th></tr>'+CR.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td></tr>`).join('');
-$('#probs').innerHTML=PR.map((t,i)=>`<h3>Track ${i+1}: ${t[0]}</h3><ul>${t[1].map((p,j)=>`<li>${i+1}.${j+1} ${p}</li>`).join('')}</ul>`).join('');
-$('#tl').innerHTML=REG.map(n=>`<option value="${n}">`).join('');
-$('#pfields').innerHTML=`<label>Problem chosen</label><select id="f_prob">${PR.map((t,i)=>t[1].map((p,j)=>`<option>${i+1}.${j+1} ${p}</option>`).join('')).join('')}<option>Our own problem</option></select><label>Team members</label><input id="f_mem"><label>PartyRock app link (public, https)</label><input id="f_link" placeholder="https://partyrock.aws/u/…">`+FD.map(f=>`<label>${f[1]}</label><textarea id="f_${f[0]}"></textarea>`).join('');
-$('#ptests').innerHTML=[0,1,2,3,4].map(i=>`<div class="r2"><div><label>Test ${i+1} input</label><input id="ti${i}"></div><div><label>What the tool did / what you changed</label><input id="to${i}"></div></div>`).join('');
-function tick(){const n=Date.now();let l,t;if(n<KO){l='Kickoff in';t=KO-n}else if(n<DL){l='Submission deadline in';t=DL-n}else{l='Submissions closed';t=0}
- $('#cdl').textContent=l;const s=Math.floor(t/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
- $('#cd').textContent=t?(d?d+'d ':'')+h+'h '+String(m).padStart(2,'0')+'m '+String(s%60).padStart(2,'0')+'s':'Deadline passed';
- $('#cds').textContent=n<KO?'Check-in from 9:30 AM, kickoff 10:00 AM, 19 December.':'Deadline: 1:15 PM, 19 December (Bangladesh time).'}
-tick();setInterval(tick,1000);
-
-async function load(){try{S=await api('state');DL=S.deadline||DL;$('#warn').hidden=true;render()}catch(e){$('#warn').hidden=false;$('#warn').textContent='Could not reach the server. Check your connection and refresh.'}}
-function render(){const r=S.role&&S.role.t;
- $('#plogin').hidden=r==='team';$('#pf').hidden=r!=='team';$('#jgate').hidden=r==='judge';$('#jbody').hidden=r!=='judge';$('#agate').hidden=r==='admin';$('#apanel').hidden=r!=='admin';
- if(r==='team'&&S.me&&fillId!==S.me.id){fillId=S.me.id;const d=S.me;$('#pft').textContent=d.name;
-  $('#f_prob').value=d.prob||$('#f_prob').options[0].value;$('#f_mem').value=d.mem||'';$('#f_link').value=d.link||'';FD.forEach(f=>$('#f_'+f[0]).value=d[f[0]]||'');
-  for(let i=0;i<5;i++){const t=(d.tests||[])[i]||['',''];$('#ti'+i).value=t[0];$('#to'+i).value=t[1]}
-  $('#pfs').textContent=d.at?'Last saved '+fmt(d.at)+(d.at>DL?' (late)':''):'Not submitted yet.'}
- if(r!=='team')fillId=null;
- if(r==='judge'){if(!jkey)myMarks=S.myMarks||{};drawJudge()}else jkey='';
- if(r==='admin')drawAdm();drawRes()}
-document.querySelectorAll('.lo').forEach(b=>b.onclick=async()=>{await api('logout',{}).catch(()=>{});S={};jkey='';fillId=null;await load()});
-$('#tgo').onclick=async()=>{try{await api('team-login',{name:$('#tn').value,lead:$('#tlead').value,pin:$('#tpin').value});$('#tmsg').textContent='';$('#tpin').value='';await load()}catch(e){$('#tmsg').textContent=e.message}};
-$('#psave').onclick=async()=>{const d={prob:$('#f_prob').value,mem:$('#f_mem').value,link:$('#f_link').value.trim(),tests:[0,1,2,3,4].map(i=>[$('#ti'+i).value,$('#to'+i).value])};FD.forEach(f=>d[f[0]]=$('#f_'+f[0]).value);
- try{const r=await api('team-save',d);$('#pmsg').textContent='Saved at '+fmt(r.at)+(r.late?' (late: 10 points lost)':'');$('#pmsg').className='ok';$('#pfs').textContent='Last saved '+fmt(r.at)}catch(e){$('#pmsg').textContent=e.message;$('#pmsg').className='bad'}};
-$('#jgo').onclick=async()=>{try{await api('judge-login',{name:$('#jn').value,code:$('#jc').value});$('#jmsg').textContent='';$('#jc').value='';jkey='';await load()}catch(e){$('#jmsg').textContent=e.message}};
-function drawJudge(){const k=S.teams.filter(t=>t.at).map(t=>t.id).join();if(k===jkey)return;jkey=k;
- $('#jlist').innerHTML=S.teams.length?S.teams.filter(t=>t.at).map(t=>{const m=myMarks[t.id]||[];return `<div class="card" data-id="${E(t.id)}"><h3 style="margin-top:0">${E(t.name)} <span class="tag">${E(t.prob)}</span>${t.at>DL?' <span class="tag bad">late</span>':''}</h3>
- <p class="m">${safe(t.link)?`<a href="${E(t.link)}" target="_blank" rel="noopener noreferrer">Open app</a>`:'No link'} · Leader: ${E(t.lead)} · Saved ${fmt(t.at)}</p>
- <details><summary>Design note</summary><div class="m">${FD.map(f=>`<p><b>${f[1]}:</b> ${E(t[f[0]])}</p>`).join('')}<p><b>Tests:</b></p><ul>${(t.tests||[]).filter(x=>x[0]||x[1]).map(x=>`<li>${E(x[0])} → ${E(x[1])}</li>`).join('')}</ul></div></details>
- <div class="sc">${CR.map((c,i)=>`<div><label>${c[0]} (max ${c[1]})</label><input type="number" min="0" max="${c[1]}" value="${m[i]??''}"></div>`).join('')}</div>
- <p><button class="btn">Save marks</button> <b class="tt">${m.length?m.reduce((a,b)=>a+b,0)+' / 100':''}</b> <span class="m ms"></span></p></div>`}).join('')||'<div class="card m">No team has submitted yet. This list refreshes by itself.</div>':'<div class="card m">No team has submitted yet. Reload later.</div>'}
-$('#jlist').onclick=async e=>{if(e.target.tagName!=='BUTTON')return;const c=e.target.closest('.card'),id=c.dataset.id;
- try{const r=await api('judge-save',{teamId:id,marks:[...c.querySelectorAll('input')].map(x=>+x.value||0)});myMarks[id]=r.marks;
-  c.querySelectorAll('input').forEach((x,i)=>x.value=r.marks[i]);c.querySelector('.tt').textContent=r.marks.reduce((a,b)=>a+b,0)+' / 100';c.querySelector('.ms').textContent='Saved'}
- catch(er){c.querySelector('.ms').textContent=er.message}};
-function drawRes(){const r=S.results;if(!r||!r.rows){$('#rbody').className='m';$('#rbody').textContent='Results will appear here after judging is finished.';return}
- $('#rbody').className='';$('#rbody').innerHTML=`<div class="tw"><table><tr><th>#</th><th>Team</th><th>Problem</th><th>Score</th></tr>${r.rows.map((x,i)=>`<tr class="${i<3?'p1':''}"><td>${i<3?['🥇','🥈','🥉'][i]:i+1}</td><td><b>${E(x.name)}</b></td><td>${E(x.prob)}</td><td>${x.total}${x.late?' <span class="m">(late −10)</span>':''}</td></tr>`).join('')}</table></div><p class="m">Average of judges’ marks out of 100. Published ${fmt(r.at)}.</p>`}
-function drawAdm(){$('#ajc').textContent=S.judges+' judge(s) have scored so far. Judge code and password are set in the server settings.';
- $('#abody').innerHTML=`<table><tr><th>Team</th><th>Judges</th><th>Avg</th><th>Late</th><th>Total</th><th></th></tr>${(S.board||[]).map(x=>`<tr><td>${E(x.name)}</td><td>${x.n}/${S.judges}</td><td>${x.avg}</td><td>${x.late?'−10':'—'}</td><td><b>${x.total}</b></td><td><button class="btn s" data-del="${E(x.id)}">Reset</button></td></tr>`).join('')||'<tr><td colspan="6" class="m">No teams yet.</td></tr>'}</table>`}
-$('#abody').onclick=async e=>{const id=e.target.dataset.del;if(id&&confirm('Delete this team and its submission?')){await api('delete-team',{id}).catch(er=>alert(er.message));load()}};
-$('#acsv').onclick=()=>{const q=v=>'"'+String(v).replace(/"/g,'""')+'"',rows=[['Rank','Team','Problem','Judges','Average','Late','Total']].concat((S.board||[]).map((x,i)=>[i+1,x.name,x.prob||'',x.n,x.avg,x.late?'yes':'no',x.total]));
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}));a.download='results.csv';a.click()};
-$('#ago').onclick=async()=>{try{await api('admin-login',{password:$('#apw').value});$('#amsg').textContent='';$('#apw').value='';await load()}catch(e){$('#amsg').textContent=e.message}};
-$('#apub').onclick=async()=>{try{await api('publish',{});$('#ams').textContent='Results published.';load()}catch(e){$('#ams').textContent=e.message}};
-$('#aunp').onclick=async()=>{try{await api('unpublish',{});$('#ams').textContent='Results hidden.';load()}catch(e){$('#ams').textContent=e.message}};
-load();setInterval(()=>{if(!document.hidden)load()},15000);
+function toast(m,e){const d=document.createElement('div');d.textContent=m;if(e)d.className='e';$('#toast').append(d);setTimeout(()=>d.remove(),3200)}
+const stChip=t=>t.status==='submitted'?`<span class="chip ok">Submitted${t.late?' · late':''}</span>`:t.status==='draft'?'<span class="chip wn">Building</span>':t.claimed?'<span class="chip ac">Joined</span>':'<span class="chip">Not started</span>';
+const rl=()=>S&&S.role&&S.role.t;
+function nav(){const r=rl(),it=[['home','home','Overview'],['teams','users','Teams'],['results','trophy','Results']];
+ it.push(r==='team'?['work','edit','My team']:r==='judge'?['work','check','Judging']:r==='admin'?['work','shield','Organizer']:['signin','login','Sign in']);
+ $('#sb').innerHTML=`<div class="br"><i>B</i><div>Build Day<small>AWS Student Builder Group</small></div></div>`+it.map(i=>`<a class="nv ${route===i[0]?'on':''}" href="#/${i[0]}">${ic(i[1])}${i[2]}</a>`).join('')+'<div class="sp"></div>'+(r?`<div class="me"><b>${E(S.role.name)}</b><span>${{team:'Participant',judge:'Judge',admin:'Organizer'}[r]}</span></div><button class="nv" data-a="out">${ic('out')}Sign out</button>`:'')}
+function viewHome(){const n=S.stats;return `<div class="hero"><div><span class="pill">Onsite build · Saturday, 19 December 2026</span><h1>Build something that helps your community.</h1><p>One real user, one real problem, three hours in PartyRock. Present your tool to the judges and see it come alive.</p><div class="row">${rl()?`<a class="btn w" href="#/work">Open my workspace</a>`:`<a class="btn w" href="#/signin">Sign in</a>`}<a class="btn g" href="#/teams">Meet the teams</a></div></div><div class="cdb"><small id="cdl"></small><div class="cd" id="cd"></div><small id="cds"></small></div></div>
+<div class="g4"><div class="cd2 st"><b>${n.submitted}<span style="font-size:16px;color:var(--mu)"> / ${n.total}</span></b><span>Teams submitted</span><div class="bar" style="margin-top:10px"><i style="width:${n.total?n.submitted/n.total*100:0}%"></i></div></div><div class="cd2 st"><b>3 hours</b><span>Build time, 10:15 AM to 1:15 PM</span></div><div class="cd2 st"><b>D-202L</b><span>D building, PCIU</span></div><div class="cd2 st"><b>${S.judges.length}</b><span>Faculty judges</span></div></div>
+<div class="card"><h3>Event timeline</h3><div class="tl">${PH.map((p,i)=>{const now=Date.now(),cur=PH.filter(x=>x[2]<=now).length-1;return `<div class="${i<cur?'dn':i===cur?'nw':''}"><b>${p[0]}</b>${p[1]}</div>`}).join('')}</div><p class="mu" style="margin-top:12px">Lunch break is 1:15 to 2:00 PM. Times may move by a few minutes; organizers will confirm at check-in.</p></div>
+<div class="g2"><div class="card"><h3>Problem tracks</h3>${PR.map((t,i)=>`<p style="margin-top:12px"><b>${i+1}. ${t[0]}</b></p><ul class="l">${t[1].map(p=>`<li>${p}</li>`).join('')}</ul>`).join('')}<p class="hint">Pick one, or propose your own within a track.</p></div>
+<div class="card"><h3>How you are judged</h3>${CR.map(c=>`<div class="crit"><span>${c[0]}</span><b>${c[1]}</b><div class="bar"><i style="width:${c[1]*4}%"></i></div></div>`).join('')}<p class="hint">100 points. Submissions after 1:15 PM lose 10 points.</p></div></div>
+<div class="g2"><div class="card"><h3>Rules</h3><ul class="l"><li>Start building only after kickoff. One PartyRock app per team.</li><li>No real personal data (phone or ID numbers) in the app or design note.</li><li>Make the app public and shared; test the link in a private window.</li><li>Lab PCs are available. A laptop is optional.</li></ul></div>
+<div class="card"><h3>Judges</h3>${S.judges.map(j=>`<p style="margin-top:12px"><b>${E(j.name)}</b><br><a class="mu" href="${E(j.url)}" target="_blank" rel="noopener noreferrer">${E(j.title)}</a></p>`).join('')}<p class="hint" style="margin-top:16px">Questions? <a href="mailto:abir909814@gmail.com">Abir</a>, Student Builder Group Lead.</p></div></div>`}
+function viewTeams(){return `<div class="th"><div><h2>Teams</h2><p>${S.teams.length} registered teams</p></div></div><div class="tg">${S.teams.map((t,i)=>`<div class="card tc"><div class="h"><div><div class="av" style="background:${COL[i%9]}">${E(ini(t.name))}</div><b>${E(t.name)}</b></div>${stChip(t)}</div><div class="mu"><b style="color:var(--tx)">${E(t.leader)}</b> · leader<br>${t.members.map(E).join(', ')}</div></div>`).join('')}</div>`}
+function viewSignin(){let f='';
+ if(role==='team'){const t=S.teams.find(x=>x.id===selTeam);f=`<label>Your team</label><select id="s_t" data-ch="team"><option value="">Choose your team…</option>${S.teams.map(x=>`<option value="${x.id}" ${x.id===selTeam?'selected':''}>${E(x.name)}</option>`).join('')}</select>`+(t?(t.claimed?`<label>Team PIN</label><input id="s_p" type="password" autocomplete="current-password"><p class="hint">Use the PIN your team created.</p>`:`<label>Team leader’s full name</label><input id="s_l" placeholder="As registered"><label>Create a team PIN</label><input id="s_p" type="password" autocomplete="new-password"><p class="hint">First time: confirm the leader’s name and choose a PIN (4+ characters). Share it only with your team.</p>`):'')+`<div class="row"><button class="btn" data-a="in" ${t?'':'disabled'}>Continue</button></div>`}
+ else if(role==='judge')f=`<label>Judge</label><select id="s_j">${S.judges.map(j=>`<option value="${j.id}">${E(j.name)}</option>`).join('')}</select><label>Judge code</label><input id="s_c" type="password"><div class="row"><button class="btn" data-a="in">Enter</button></div>`;
+ else f=`<label>Organizer password</label><input id="s_w" type="password"><div class="row"><button class="btn" data-a="in">Sign in</button></div>`;
+ return `<div class="auth"><div class="th"><div><h2>Sign in</h2><p>Choose how you are joining today.</p></div></div><div class="seg">${[['team','Participant'],['judge','Judge'],['admin','Organizer']].map(r=>`<button data-role="${r[0]}" class="${role===r[0]?'on':''}">${r[1]}</button>`).join('')}</div><div class="card">${f}</div></div>`}
+const need=d=>[['Problem',d.prob],['App link',d.link],['User',d.user],['Feature',d.feature],['Widgets',d.widgets],['Prompt',d.prompt],['Limits',d.wont],['Disclaimer',d.disc],['Risks',d.risk],['3 tests',(d.tests||[]).filter(t=>t[0]&&t[1]).length>=3]].map(x=>[x[0],!!x[1]]);
+function viewTeam(){const d=wcache=wcache||S.me||{},t=S.teams.find(x=>x.id===S.role.id)||{members:[]},nd=need(d),pc=Math.round(nd.filter(x=>x[1]).length/nd.length*100);
+ return `<div class="th"><div><h2>${E(S.role.name)}</h2><p>${E(t.leader)} (leader) · ${t.members.map(E).join(', ')}</p></div>${stChip({status:d.at?'submitted':d.draftAt?'draft':'none',claimed:1,late:d.at>DL})}</div>
+<div class="card"><div style="display:flex;justify-content:space-between"><b>Submission readiness</b><b>${pc}%</b></div><div class="bar" style="margin:8px 0"><i style="width:${pc}%"></i></div><div class="ck">${nd.map(x=>`<span class="${x[1]?'y':''}">${x[1]?'✓ ':''}${x[0]}</span>`).join('')}</div>${d.at?`<p class="hint">Submitted ${fmt(d.at)}${d.at>DL?' (after the deadline: −10 points)':''}. You can still edit and resubmit until judging starts.</p>`:'<p class="hint">Deadline: 1:15 PM, 19 December. Save a draft any time; press Submit when your app link is ready.</p>'}</div>
+<div class="card"><h3>1. Problem and app</h3><label>Problem chosen</label><select id="f_prob"><option value="">Select…</option>${PR.map((t,i)=>t[1].map((p,j)=>`<option ${d.prob===`${i+1}.${j+1} ${p}`?'selected':''}>${i+1}.${j+1} ${p}</option>`).join('')).join('')}<option ${d.prob==='Our own problem'?'selected':''}>Our own problem</option></select><label>PartyRock app link (public, starts with https://)</label><input id="f_link" value="${E(d.link)}" placeholder="https://partyrock.aws/u/…"></div>
+<div class="card"><h3>2. Design note</h3>${FD.map(f=>`<label>${f[1]}</label><textarea id="f_${f[0]}" placeholder="${E(f[2])}">${E(d[f[0]])}</textarea>`).join('')}</div>
+<div class="card"><h3>3. Tests (3 to 5 realistic inputs, including one bad input)</h3>${[0,1,2,3,4].map(i=>{const t=(d.tests||[])[i]||['',''];return `<div class="r2"><div><label>Test ${i+1} input</label><input id="ti${i}" value="${E(t[0])}"></div><div><label>What the tool did or what you changed</label><input id="to${i}" value="${E(t[1])}"></div></div>`}).join('')}<p class="hint">Do not use real personal data.</p></div>
+<div class="bb"><span class="mu" id="sv">${d.draftAt?'Last saved '+fmt(d.draftAt):'Not saved yet'}</span><span class="sp"></span><button class="btn s" data-a="save">Save draft</button><button class="btn" data-a="submit">Submit project</button></div>`}
+function collect(){const d={prob:$('#f_prob').value,link:$('#f_link').value.trim(),tests:[0,1,2,3,4].map(i=>[$('#ti'+i).value,$('#to'+i).value])};FD.forEach(f=>d[f[0]]=$('#f_'+f[0]).value);return d}
+function viewJudge(){const L=S.teams.filter(t=>S.subs[t.id]);if(!sel||!S.subs[sel])sel=L[0]?L[0].id:'';
+ if(!L.length)return `<div class="th"><div><h2>Judging</h2><p>${E(S.role.name)}</p></div></div><div class="card em"><div class="big">⏳</div><b>No submissions yet</b><p>Teams appear here as soon as they submit. This page refreshes by itself.</p></div>`;
+ const t=L.find(x=>x.id===sel),d=S.subs[sel],m=S.myMarks[sel]||[],done=L.filter(x=>S.myMarks[x.id]).length;
+ return `<div class="th"><div><h2>Judging</h2><p>${E(S.role.name)} · ${done} of ${L.length} submitted teams scored</p></div></div><div class="jw"><div class="jl">${L.map(x=>`<button class="ji ${x.id===sel?'on':''}" data-t="${x.id}"><b>${E(x.name)}</b>${S.myMarks[x.id]?`<span class="chip ok">${sum(S.myMarks[x.id])}</span>`:'<span class="chip">To score</span>'}</button>`).join('')}</div>
+<div id="jd"><div class="card"><div class="th" style="margin-bottom:10px"><div><h3>${E(t.name)} ${d.at>DL?'<span class="chip er">late</span>':''}</h3><p>${E(d.prob)} · submitted ${fmt(d.at)}</p></div><a class="btn" href="${E(d.link)}" target="_blank" rel="noopener noreferrer">Open app ↗</a></div><div class="nt">${FD.map(f=>`<div><b>${f[1]}</b>${E(d[f[0]])||'—'}</div>`).join('')}</div>${(d.tests||[]).some(x=>x[0]||x[1])?`<h3 style="margin-top:16px">Tests</h3><ul class="l">${d.tests.filter(x=>x[0]||x[1]).map(x=>`<li>${E(x[0])} → ${E(x[1])}</li>`).join('')}</ul>`:''}</div>
+<div class="card"><div class="th" style="margin:0"><h3>Your marks</h3><div class="tot"><span id="tt">${sum(m)}</span><span class="mu" style="font-size:16px"> / 100</span></div></div>${CR.map((c,i)=>`<div class="sl"><label>${c[0]} <span class="mu">(max ${c[1]})</span></label><input type="range" min="0" max="${c[1]}" value="${m[i]||0}"><output>${m[i]||0}</output></div>`).join('')}<label>Feedback for the team (optional)</label><textarea id="jn" maxlength="600">${E((S.myNotes||{})[sel])}</textarea><div class="row"><button class="btn" data-a="mark">Save marks</button></div></div></div></div>`}
+function viewAdmin(){const B=S.board,n=S.stats;return `<div class="th"><div><h2>Organizer</h2><p>Live view. Only you can see this.</p></div><div class="row" style="margin:0"><button class="btn" data-a="pub">Publish results</button><button class="btn s" data-a="unp">Hide results</button><button class="btn s" data-a="csv">Download CSV</button></div></div>
+<div class="g4"><div class="cd2 st"><b>${n.submitted}/${n.total}</b><span>Teams submitted</span></div><div class="cd2 st"><b>${S.teams.filter(t=>t.claimed).length}/${n.total}</b><span>Teams signed in</span></div>${S.prog.map(p=>`<div class="cd2 st"><b>${p.n}/${n.submitted}</b><span>${E(p.name)} scored</span></div>`).join('')}<div class="cd2 st"><b>${S.results?'Live':'Hidden'}</b><span>Results page${S.results?' · published '+fmt(S.results.at):''}</span></div></div>
+<div class="card"><h3>Scoreboard</h3><div class="tw"><table><tr><th>#</th><th>Team</th><th>Status</th>${S.prog.map(p=>`<th>${E(p.name.split(' ')[0])}</th>`).join('')}<th>Avg</th><th>Total</th><th></th></tr>${B.map((x,i)=>{const t=S.teams.find(y=>y.id===x.id);return `<tr><td>${i+1}</td><td><b>${E(x.name)}</b></td><td>${stChip(t)}</td>${S.prog.map(p=>`<td>${x.j[p.name]??'—'}</td>`).join('')}<td>${x.avg}${x.late?' <span class="chip er">−10</span>':''}</td><td><b>${x.total}</b></td><td style="white-space:nowrap"><button class="btn s sm" data-a="rpin" data-id="${x.id}">Reset PIN</button> <button class="btn d sm" data-a="rall" data-id="${x.id}">Clear</button></td></tr>`}).join('')}</table></div></div>`}
+function viewResults(){const r=S.results;if(!r)return `<div class="th"><div><h2>Results</h2></div></div><div class="card em"><div class="big">🏆</div><b>Results are not published yet</b><p>They will appear here once judging is complete.</p></div>`;
+ const R=r.rows.filter(x=>x.submitted),p=i=>R[i]?`<div class="pb p${i+1}"><div class="m">${['🥇','🥈','🥉'][i]}</div><b>${E(R[i].name)}</b><div class="mu">${E(R[i].prob)}</div><div class="sc">${R[i].total}</div></div>`:'<div></div>';
+ return `<div class="th"><div><h2>Results</h2><p>Published ${fmt(r.at)}</p></div></div><div class="pod">${p(1)}${p(0)}${p(2)}</div><div class="card"><div class="tw"><table><tr><th>#</th><th>Team</th><th>Problem</th><th style="width:30%">Score</th></tr>${R.map((x,i)=>`<tr><td>${i+1}</td><td><b>${E(x.name)}</b></td><td class="mu">${E(x.prob)}</td><td><b>${x.total}</b>${x.late?' <span class="chip er">late −10</span>':''}<div class="bar" style="margin-top:6px"><i style="width:${x.total}%"></i></div></td></tr>`).join('')}</table></div><p class="hint">Average of the judges’ marks out of 100.</p></div>`}
+function draw(){if(!S)return;nav();const r=rl();let h;
+ if(route==='teams')h=viewTeams();else if(route==='results')h=viewResults();else if(route==='signin'&&!r)h=viewSignin();
+ else if(route==='work'&&r)h=r==='team'?viewTeam():r==='judge'?viewJudge():viewAdmin();
+ else{if(route==='work'||route==='signin'){location.hash='#/'+(r?'work':'signin');return}h=viewHome()}
+ $('#v').innerHTML=h;tick()}
+function tick(){const e=$('#cd');if(!e)return;const n=Date.now(),KO=PH[1][2];let l,t;if(n<KO){l='Kickoff in';t=KO-n}else if(n<DL){l='Submission deadline in';t=DL-n}else{l='Submissions closed';t=0}
+ $('#cdl').textContent=l;const s=Math.floor(t/1e3),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
+ e.textContent=t?(d?d+'d ':'')+h+'h '+String(m).padStart(2,'0')+'m '+String(s%60).padStart(2,'0')+'s':'Deadline passed';$('#cds').textContent='Saturday 19 December · D building, room 202L'}
+setInterval(tick,1000);
+async function load(redraw=true){try{S=await api('state');DL=S.deadline||DL;if(redraw)draw()}catch(e){if(!S){$('#v').innerHTML='<div class="card em"><div class="big">📡</div><b>Could not reach the server</b><p>Check your connection and refresh.</p></div>'}}}
+addEventListener('hashchange',()=>{route=location.hash.slice(2)||'home';wcache=null;draw();scrollTo(0,0)});
+document.addEventListener('change',e=>{if(e.target.id==='s_t'){selTeam=e.target.value;draw()}});
+document.addEventListener('input',e=>{if(e.target.type==='range'){e.target.nextElementSibling.textContent=e.target.value;$('#tt').textContent=sum([...document.querySelectorAll('#jd input[type=range]')].map(x=>+x.value))}});
+document.addEventListener('click',async e=>{
+ const rb=e.target.closest('[data-role]');if(rb){role=rb.dataset.role;draw();return}
+ const tb=e.target.closest('[data-t]');if(tb){sel=tb.dataset.t;draw();return}
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;b.disabled=true;
+ try{
+  if(a==='in'){const body=role==='team'?{teamId:selTeam,leader:($('#s_l')||{}).value,pin:$('#s_p').value}:role==='judge'?{judgeId:$('#s_j').value,code:$('#s_c').value}:{password:$('#s_w').value};await api(role+'-login',body);wcache=null;await load(false);location.hash='#/work';draw();toast('Signed in')}
+  else if(a==='out'){await api('logout',{});wcache=null;await load(false);location.hash='#/';draw()}
+  else if(a==='save'||a==='submit'){const d=collect(),r=await api('team-save',{...d,submit:a==='submit'});wcache=null;await load(false);S.me=Object.assign({},S.me,d);S.me.draftAt=r.draftAt;if(r.at)S.me.at=r.at;wcache=S.me;draw();toast(a==='submit'?(r.late?'Submitted (late: −10 points)':'Project submitted 🎉'):'Draft saved')}
+  else if(a==='mark'){const m=[...document.querySelectorAll('#jd input[type=range]')].map(x=>+x.value),r=await api('judge-save',{teamId:sel,marks:m,note:$('#jn').value});S.myMarks[sel]=r.marks;S.myNotes[sel]=$('#jn').value;draw();toast('Marks saved')}
+  else if(a==='pub'){await api('publish',{});await load();toast('Results published')}
+  else if(a==='unp'){await api('unpublish',{});await load();toast('Results hidden')}
+  else if(a==='rpin'||a==='rall'){if(confirm(a==='rpin'?'Reset this team’s PIN? They can create a new one.':'Delete this team’s submission and PIN?')){await api('reset-team',{id:b.dataset.id,what:a==='rpin'?'pin':'all'});await load();toast('Done')}}
+  else if(a==='csv'){const q=v=>'"'+String(v).replace(/"/g,'""')+'"',rows=[['Rank','Team','Problem','Judges','Average','Late','Total']].concat(S.board.map((x,i)=>[i+1,x.name,x.prob,x.n,x.avg,x.late?'yes':'no',x.total]));const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}));l.download='results.csv';l.click()}
+ }catch(er){toast(er.message,1)}finally{b.disabled=false}});
+load();setInterval(()=>{if(document.hidden)return;load(false).then(()=>{nav();if(['home','teams','results'].includes(route)||(route==='work'&&rl()==='admin'))draw()})},15000);
 </script></body></html>

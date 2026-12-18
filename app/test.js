@@ -1,4 +1,3 @@
-// Smoke test of the API using the in-memory fallback. Run: npm install && npm test
 process.env.ADMIN_PASSWORD = 'adminpw'; process.env.JUDGE_CODE = 'judge1'; process.env.SESSION_SECRET = 'x';
 const h = require('./api/[action].js'); const assert = require('assert');
 let cookie = '';
@@ -10,19 +9,22 @@ const call = async (action, body, ck = cookie) => {
   return { status, data };
 };
 (async () => {
-  let r = await call('team-login', { name: 'EduNova', lead: 'Tyaba', pin: '1234' }); assert.equal(r.status, 200);
-  r = await call('team-save', { prob: '3.1 Bangla study partner', link: 'https://partyrock.aws/u/x', user: 'students', tests: [['a', 'b']] }); assert.equal(r.status, 200);
-  r = await call('team-save', { link: 'javascript:alert(1)' }); assert.equal(r.status, 400);
-  r = await call('team-login', { name: 'EduNova', pin: 'wrong' }, ''); assert.equal(r.status, 401);
-  r = await call('state'); assert.equal(r.data.me.name, 'EduNova'); assert.ok(!r.data.me.ph);
-  r = await call('judge-login', { name: 'Judge A', code: 'bad' }, ''); assert.equal(r.status, 401);
-  r = await call('judge-login', { name: 'Judge A', code: 'judge1' }); assert.equal(r.status, 200);
-  r = await call('judge-save', { teamId: 't_edunova', marks: [20, 99, 15, 20, 10, 10] }); assert.deepEqual(r.data.marks, [20, 25, 15, 20, 10, 10]);
-  r = await call('state'); assert.equal(r.data.teams.length, 1); assert.ok(!r.data.board);
+  let r = await call('state', null, ''); assert.equal(r.data.teams.length, 9); assert.equal(r.data.judges.length, 2);
+  r = await call('team-login', { teamId: 't_edunova', leader: 'wrong', pin: '1234' }, ''); assert.equal(r.status, 401);
+  r = await call('team-login', { teamId: 't_edunova', leader: 'tyaba akter', pin: '1234' }); assert.equal(r.status, 200);
+  r = await call('team-save', { prob: '3.1', link: '', user: 'students' }); assert.equal(r.status, 200);
+  r = await call('team-save', { link: '', submit: true }); assert.equal(r.status, 400);
+  r = await call('team-save', { prob: '3.1', link: 'https://partyrock.aws/u/x', submit: true }); assert.ok(r.data.at);
+  r = await call('team-login', { teamId: 't_edunova', pin: 'nope1' }, ''); assert.equal(r.status, 401);
+  r = await call('state'); assert.equal(r.data.me.prob, '3.1'); assert.ok(!r.data.me.ph); assert.equal(r.data.stats.submitted, 1);
+  r = await call('judge-login', { judgeId: 'j_zarin', code: 'bad' }, ''); assert.equal(r.status, 401);
+  r = await call('judge-login', { judgeId: 'j_zarin', code: 'judge1' }); assert.equal(r.status, 200);
+  r = await call('judge-save', { teamId: 't_edunova', marks: [20, 99, 15, 20, 10, 10], note: 'good' }); assert.deepEqual(r.data.marks, [20, 25, 15, 20, 10, 10]);
+  r = await call('judge-save', { teamId: 't_spicy', marks: [1] }); assert.equal(r.status, 404);
   r = await call('publish', {}); assert.equal(r.status, 403);
   r = await call('admin-login', { password: 'adminpw' }); assert.equal(r.status, 200);
-  r = await call('state'); assert.equal(r.data.board[0].avg, 100);
-  r = await call('publish', {}); r = await call('state', null, ''); assert.equal(r.data.results.rows[0].name, 'EduNova');
-  assert.equal(r.data.teams.length, 0);
+  r = await call('state'); assert.equal(r.data.board[0].name, 'EduNova'); assert.equal(r.data.board[0].avg, 100);
+  r = await call('publish', {}); r = await call('state', null, ''); assert.equal(r.data.results.rows[0].name, 'EduNova'); assert.ok(!r.data.subs);
+  r = await call('reset-team', { id: 't_edunova', what: 'pin' }); r = await call('state'); assert.equal(r.data.teams.find(t => t.id === 't_edunova').claimed, false);
   console.log('All API checks passed');
 })().catch(e => { console.error(e); process.exit(1); });
