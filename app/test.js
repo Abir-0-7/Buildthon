@@ -25,6 +25,9 @@ const call = async (action, body, ck = cookie) => {
   r = await call('admin-login', { password: 'adminpw' }); assert.equal(r.status, 200);
   r = await call('state'); assert.equal(r.data.board[0].name, 'EduNova'); assert.equal(r.data.board[0].avg, 100);
   r = await call('publish', {}); r = await call('state', null, ''); assert.equal(r.data.results.rows[0].name, 'EduNova'); assert.ok(!r.data.subs);
+  r = await call('reset-team', { id: 't_edunova', what: 'all' }); r = await call('state');
+  assert.equal(r.data.results, null); assert.equal(r.data.board[0].avg, 0); assert.equal(r.data.prog[0].n + r.data.prog[1].n, 0); assert.equal(r.data.stats.submitted, 0);
+  r = await call('wipe', { confirm: 'no' }); assert.equal(r.status, 400); r = await call('wipe', { confirm: 'RESET' }); assert.equal(r.status, 200);
   r = await call('reset-team', { id: 't_edunova', what: 'pin' }); r = await call('state'); assert.equal(r.data.teams.find(t => t.id === 't_edunova').claimed, false);
   console.log('All API checks passed');
 })().catch(e => { console.error(e); process.exit(1); });

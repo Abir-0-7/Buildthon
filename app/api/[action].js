@@ -9,7 +9,7 @@ const allScores = async () => (await Promise.all(JUDGES.map(async j => { const s
 const status = d => (d.at ? 'submitted' : d.draftAt ? 'draft' : 'none');
 function calc(teams, scores) {
   return teams.map(t => {
-    const ms = scores.map(s => ({ n: s.name, m: (s.marks || {})[t.id] })).filter(x => x.m);
+    const ms = t.d.at ? scores.map(s => ({ n: s.name, m: (s.marks || {})[t.id] })).filter(x => x.m) : [];
     const sum = m => m.reduce((x, y) => x + y, 0), k = ms.length || 1;
     const avg = ms.length ? sum(ms.map(x => sum(x.m))) / k : 0, late = !!(t.d.at && t.d.at > DEADLINE);
     return { id: t.id, name: t.name, prob: t.d.prob || '', submitted: !!t.d.at, n: ms.length, avg: Math.round(avg * 10) / 10, late,
@@ -32,7 +32,7 @@ module.exports = async (req, res) => {
       if (me && me.t === 'team') s.me = pub((ts.find(t => t.id === me.id) || {}).d || {});
       if (me && (me.t === 'judge' || me.t === 'admin')) s.subs = Object.fromEntries(ts.filter(t => t.d.at).map(t => [t.id, pub(t.d)]));
       if (me && me.t === 'judge') { const d = (await db.get('scores:' + me.id)) || {}; s.myMarks = d.marks || {}; s.myNotes = d.notes || {}; }
-      if (me && me.t === 'admin') { const sc = await allScores(); s.board = calc(ts, sc); s.prog = JUDGES.map(j => ({ name: j.name, n: Object.keys(((sc.find(x => x.id === j.id) || {}).marks) || {}).length })); }
+      if (me && me.t === 'admin') { const sc = await allScores(); s.board = calc(ts, sc); const ok = new Set(ts.filter(t => t.d.at).map(t => t.id)); s.prog = JUDGES.map(j => ({ name: j.name, n: Object.keys(((sc.find(x => x.id === j.id) || {}).marks) || {}).filter(k => ok.has(k)).length })); }
       return out(200, s);
     }
     if (req.method !== 'POST') return out(405, { error: 'POST required' });
@@ -70,7 +70,7 @@ module.exports = async (req, res) => {
       Object.assign(d, { prob: str(b.prob, 120), link, draftAt: now,
         tests: (Array.isArray(b.tests) ? b.tests : []).slice(0, 5).map(x => [str(x && x[0], 300), str(x && x[1], 300)]) });
       FIELDS.forEach(f => d[f] = str(b[f]));
-      if (b.submit) d.at = now;
+      if (b.submit || d.at) d.at = now;
       await db.set('team:' + me.id, d);
       return out(200, { at: d.at || 0, draftAt: now, late: !!(d.at && d.at > DEADLINE) });
     }
@@ -88,7 +88,17 @@ module.exports = async (req, res) => {
       if (a === 'unpublish') { await db.del('results'); return out(200, {}); }
       if (a === 'reset-team') {
         const id = str(b.id, 60), d = (await db.get('team:' + id)) || {};
-        if (b.what === 'pin') { delete d.ph; delete d.salt; await db.set('team:' + id, d); } else await db.del('team:' + id);
+        if (b.what === 'pin') { delete d.ph; delete d.salt; await db.set('team:' + id, d); return out(200, {}); }
+        await db.del('team:' + id);
+        for (const j of JUDGES) { const sc = await db.get('scores:' + j.id); if (sc && sc.marks && sc.marks[id]) { delete sc.marks[id]; if (sc.notes) delete sc.notes[id]; await db.set('scores:' + j.id, sc); } }
+        await db.del('results');
+        return out(200, { unpublished: true });
+      }
+      if (a === 'wipe') {
+        if (b.confirm !== 'RESET') return out(400, { error: 'Type RESET to confirm.' });
+        for (const t of TEAMS) await db.del('team:' + t.id);
+        for (const j of JUDGES) await db.del('scores:' + j.id);
+        await db.del('results');
         return out(200, {});
       }
     }
