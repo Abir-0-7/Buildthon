@@ -1,12 +1,26 @@
 const crypto = require('crypto');
-const URL_ = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
-const TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
+const REST_URL = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
+const REST_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
+const REDIS_URL = process.env.REDIS_URL;
+const hasDb = !!(REDIS_URL || (REST_URL && REST_TOKEN));
 let db;
-if (URL_ && TOKEN) {
+if (REDIS_URL) {
+  // Standard Redis connection string (Redis Cloud / Vercel Redis integration).
+  const Redis = require('ioredis');
+  const r = global.__redis || (global.__redis = new Redis(REDIS_URL, { maxRetriesPerRequest: 2, enableOfflineQueue: false }));
+  db = {
+    get: async k => { const v = await r.get(k); return v ? JSON.parse(v) : null; },
+    set: async (k, v) => { await r.set(k, JSON.stringify(v)); },
+    del: async k => { await r.del(k); },
+    sadd: async (k, v) => { await r.sadd(k, v); },
+    srem: async (k, v) => { await r.srem(k, v); },
+    smembers: k => r.smembers(k),
+  };
+} else if (REST_URL && REST_TOKEN) {
   const { Redis } = require('@upstash/redis');
-  db = new Redis({ url: URL_, token: TOKEN });
+  db = new Redis({ url: REST_URL, token: REST_TOKEN });
 } else {
-  // Local fallback (data lives in memory only). Never used in production.
+  // Local fallback (data lives in memory only). Blocked on Vercel by the handler.
   const m = global.__mem || (global.__mem = new Map());
   const arr = k => JSON.parse(m.get(k) || '[]');
   db = {
@@ -43,4 +57,8 @@ const slug = n => 't_' + String(n).toLowerCase().replace(/[^a-z0-9]+/g, '').slic
 const hashPin = (pin, salt) => crypto.scryptSync(String(pin), salt, 32).toString('hex');
 const DEADLINE = Date.parse(process.env.DEADLINE_ISO || '2026-12-19T13:15:00+06:00');
 const MAX = [20, 25, 15, 20, 10, 10];
-module.exports = { db, sign, who, cookie, same, slug, hashPin, DEADLINE, MAX, crypto };
+const ip = req => (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'local';
+// Light brute-force protection: 10 failed attempts per 10 minutes per IP and action.
+const blocked = async (req, a) => { const v = await db.get('rl:' + a + ':' + ip(req)); return !!(v && v.exp > Date.now() && v.n >= 10); };
+const fail = async (req, a) => { const k = 'rl:' + a + ':' + ip(req), v = await db.get(k); await db.set(k, v && v.exp > Date.now() ? { n: v.n + 1, exp: v.exp } : { n: 1, exp: Date.now() + 6e5 }); };
+module.exports = { hasDb, blocked, fail, db, sign, who, cookie, same, slug, hashPin, DEADLINE, MAX, crypto };

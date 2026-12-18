@@ -1,4 +1,4 @@
-const { db, sign, who, cookie, same, slug, hashPin, DEADLINE, MAX, crypto } = require('./_lib');
+const { hasDb, blocked, fail, db, sign, who, cookie, same, slug, hashPin, DEADLINE, MAX, crypto } = require('./_lib');
 const FIELDS = ['user', 'feature', 'widgets', 'prompt', 'wont', 'disc', 'risk'];
 const str = (v, n = 1500) => String(v == null ? '' : v).slice(0, n);
 const strip = ({ ph, salt, ...t }) => t;
@@ -15,6 +15,8 @@ module.exports = async (req, res) => {
   const a = req.query.action, b = req.body || {}, me = who(req);
   const out = (c, o) => res.status(c).json(o);
   try {
+    if (a === 'health') return out(200, { db: hasDb, admin: !!process.env.ADMIN_PASSWORD, judge: !!process.env.JUDGE_CODE, secret: !!process.env.SESSION_SECRET });
+    if (process.env.VERCEL && !hasDb) return out(500, { error: 'No database is connected. Add a Redis database in the Vercel project (see README).' });
     if (process.env.VERCEL_ENV === 'production' && !process.env.SESSION_SECRET) return out(500, { error: 'Server is missing SESSION_SECRET.' });
     if (a === 'state') {
       const s = { deadline: DEADLINE, role: me && { t: me.t, name: me.name }, results: await db.get('results'), teams: [] };
@@ -26,11 +28,12 @@ module.exports = async (req, res) => {
     }
     if (req.method !== 'POST') return out(405, { error: 'POST required' });
     if (a === 'logout') { cookie(res, '', 0); return out(200, {}); }
+    if (/-login$/.test(a) && await blocked(req, a)) return out(429, { error: 'Too many wrong attempts. Wait 10 minutes and try again.' });
     if (a === 'team-login') {
       const name = str(b.name, 40).trim(), lead = str(b.lead, 60).trim(), pin = str(b.pin, 60);
       if (name.length < 2 || pin.length < 4) return out(400, { error: 'Enter a team name and a PIN of at least 4 characters.' });
       const id = slug(name); let t = await db.get('team:' + id);
-      if (t) { if (!same(hashPin(pin, t.salt), t.ph)) return out(401, { error: 'Wrong PIN for this team name.' }); }
+      if (t) { if (!same(hashPin(pin, t.salt), t.ph)) { await fail(req, a); return out(401, { error: 'Wrong PIN for this team name.' }); } }
       else {
         if (lead.length < 2) return out(400, { error: 'Enter the team leader’s name to create the team.' });
         const salt = crypto.randomBytes(12).toString('hex');
@@ -42,12 +45,12 @@ module.exports = async (req, res) => {
     if (a === 'judge-login') {
       const name = str(b.name, 60).trim();
       if (!process.env.JUDGE_CODE) return out(500, { error: 'JUDGE_CODE is not set on the server.' });
-      if (!name || !same(b.code || '', process.env.JUDGE_CODE)) return out(401, { error: 'Wrong judge code.' });
+      if (!name || !same(b.code || '', process.env.JUDGE_CODE)) { await fail(req, a); return out(401, { error: 'Wrong judge code.' }); }
       cookie(res, sign({ t: 'judge', id: slug(name), name }), 86400); return out(200, {});
     }
     if (a === 'admin-login') {
       if (!process.env.ADMIN_PASSWORD) return out(500, { error: 'ADMIN_PASSWORD is not set on the server.' });
-      if (!same(b.password || '', process.env.ADMIN_PASSWORD)) return out(401, { error: 'Wrong password.' });
+      if (!same(b.password || '', process.env.ADMIN_PASSWORD)) { await fail(req, a); return out(401, { error: 'Wrong password.' }); }
       cookie(res, sign({ t: 'admin', name: 'Organizer' }), 86400); return out(200, {});
     }
     if (!me) return out(401, { error: 'Please sign in first.' });

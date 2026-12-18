@@ -71,7 +71,7 @@ textarea{min-height:64px;resize:vertical}.r2{display:grid;grid-template-columns:
 <section id="s-adm">
 <div class="card" id="agate"><h2>Organizer sign in</h2><label for="apw">Password</label><input id="apw" type="password"><button class="btn" id="ago">Sign in</button> <span id="amsg" class="bad"></span></div>
 <div class="card" id="apanel" hidden><h2>Organizer panel</h2><p class="m" id="ajc"></p><h3>Live scoreboard (private)</h3><div class="tw" id="abody"></div>
-<button class="btn" id="apub">Publish results</button><button class="btn s" id="aunp">Hide results</button><button class="btn s lo">Sign out</button> <span class="m" id="ams"></span></div></section>
+<button class="btn" id="apub">Publish results</button><button class="btn s" id="aunp">Hide results</button><button class="btn s" id="acsv">Download CSV</button><button class="btn s lo">Sign out</button> <span class="m" id="ams"></span></div></section>
 </main>
 <script>
 const $=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -128,6 +128,8 @@ function drawRes(){const r=S.results;if(!r||!r.rows){$('#rbody').className='m';$
 function drawAdm(){$('#ajc').textContent=S.judges+' judge(s) have scored so far. Judge code and password are set in the server settings.';
  $('#abody').innerHTML=`<table><tr><th>Team</th><th>Judges</th><th>Avg</th><th>Late</th><th>Total</th><th></th></tr>${(S.board||[]).map(x=>`<tr><td>${E(x.name)}</td><td>${x.n}/${S.judges}</td><td>${x.avg}</td><td>${x.late?'−10':'—'}</td><td><b>${x.total}</b></td><td><button class="btn s" data-del="${E(x.id)}">Reset</button></td></tr>`).join('')||'<tr><td colspan="6" class="m">No teams yet.</td></tr>'}</table>`}
 $('#abody').onclick=async e=>{const id=e.target.dataset.del;if(id&&confirm('Delete this team and its submission?')){await api('delete-team',{id}).catch(er=>alert(er.message));load()}};
+$('#acsv').onclick=()=>{const q=v=>'"'+String(v).replace(/"/g,'""')+'"',rows=[['Rank','Team','Problem','Judges','Average','Late','Total']].concat((S.board||[]).map((x,i)=>[i+1,x.name,x.prob||'',x.n,x.avg,x.late?'yes':'no',x.total]));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}));a.download='results.csv';a.click()};
 $('#ago').onclick=async()=>{try{await api('admin-login',{password:$('#apw').value});$('#amsg').textContent='';$('#apw').value='';await load()}catch(e){$('#amsg').textContent=e.message}};
 $('#apub').onclick=async()=>{try{await api('publish',{});$('#ams').textContent='Results published.';load()}catch(e){$('#ams').textContent=e.message}};
 $('#aunp').onclick=async()=>{try{await api('unpublish',{});$('#ams').textContent='Results hidden.';load()}catch(e){$('#ams').textContent=e.message}};
