@@ -405,6 +405,20 @@ tbody tr:hover td{background:var(--sf2)}
 }
 .rub-score small{font:600 11px "JetBrains Mono",monospace;color:var(--mu)}
 
+/* AWS Builder Center QR Card */
+.bc-card{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;
+  background:var(--sf);border:1px solid var(--bd);border-radius:22px;
+  padding:clamp(20px,3vw,28px);margin:24px 0;box-shadow:var(--sh);
+}
+.bc-qr{
+  background:#fff;padding:16px;border-radius:18px;border:2px solid var(--ac);
+  box-shadow:0 8px 24px var(--ac-glow);text-align:center;
+}
+.bc-qr img{display:block;width:168px;height:168px;object-fit:contain;image-rendering:crisp-edges}
+.bc-qr small{display:block;margin-top:8px;font:700 10.5px "JetBrains Mono",monospace;color:#334155;text-transform:uppercase;letter-spacing:.06em}
+.bc-url{display:inline-block;margin-top:10px;padding:6px 10px;border-radius:8px;background:var(--sf2);border:1px solid var(--bd);font:600 11.5px "JetBrains Mono",monospace;color:var(--tx2);word-break:break-all}
+
 .rules-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
 .rules-list li{display:flex;gap:11px;align-items:flex-start;font-size:14px;color:var(--tx2)}
 .rules-list .ri{width:24px;height:24px;border-radius:8px;background:var(--ok2);color:var(--ok);display:grid;place-items:center;flex:none;margin-top:1px}
@@ -674,6 +688,10 @@ details.bk summary{cursor:pointer;color:var(--ac);font-size:12.5px;font-weight:6
   .bb-mob{position:fixed;left:12px;right:12px;bottom:70px;z-index:22;background:var(--sf);border:1px solid var(--bd2);border-radius:14px;padding:9px 12px;display:flex;gap:8px;align-items:center;box-shadow:var(--sh-lg)}
   .bb-mob .sp{flex:1}
   #toast{bottom:128px;width:calc(100% - 28px)}
+}
+@media(max-width:720px){
+  .bc-card{grid-template-columns:1fr;text-align:left}
+  .bc-qr{width:fit-content;margin:0 auto}
 }
 </style>
 </head>
@@ -982,6 +1000,22 @@ function viewHome(){
           </div>
         </button>`).join('')}
       </div>
+    </div>
+  </section>
+
+  <section class="bc-card">
+    <div>
+      <div class="kicker">Check-in &amp; beyond</div>
+      <h3 style="font-size:21px;margin-bottom:8px">AWS Builder Center</h3>
+      <p class="mu" style="font-size:14px;max-width:52ch">Create or sign into your account at check-in, confirm the checklist item on the registration form, and return after Build Day to keep learning and publish your PartyRock project.</p>
+      <div class="bc-url">https://builder.aws.com?inviteId=d1e532bb-fb93-499c-91cb-e386ed7bf0e3</div>
+      <div class="row" style="margin-top:14px">
+        <a class="btn" href="https://builder.aws.com?inviteId=d1e532bb-fb93-499c-91cb-e386ed7bf0e3" target="_blank" rel="noopener noreferrer">Open Builder Center ${ic('ext')}</a>
+      </div>
+    </div>
+    <div class="bc-qr">
+      <img src="builder-center-qr.png" alt="AWS Builder Center QR code">
+      <small>Scan to join</small>
     </div>
   </section>
 
