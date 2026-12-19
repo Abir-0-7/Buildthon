@@ -6,7 +6,7 @@ const T = [
   ['BONGBONDHU', 'M KH TAMIM', ['Md Jahidul Islam Roni']],
   ['AETHRIX', 'Md. Sakibul Islam Sakib', ['Peal Chowdhury', 'Tisha Barua', 'Brinti Saha']],
   ['Neural Nexus 34', 'Jahid Hasan', ['Nila Mone Das']],
-  ['Mynul Islam Emon', 'Mynul Islam', ['Mamun ur Rashid']],
+  ['two in trouble', 'Mynul Islam', ['Mamun ur Rashid']],
   ['Spicy', 'Pritom Pal', ['Taisaw Chak']],
   ['Gen-Z squad', 'MD Ibrahim', ['Md Omar Faruk Ovi', 'MD Siam Uddin', 'Mst. Saima Safwat']],
 ];
