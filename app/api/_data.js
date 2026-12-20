@@ -3,7 +3,7 @@ const T = [
   ['kiso_parina_vai', 'Fahim Khan Alif', ['Md. mahmud Shefa']],
   ['PCIU_NULL', 'Iftekhar Hossen Ovi', ['Niloy Acharjee', 'Sabbir Mahmud']],
   ['EduNova', 'Tyaba Akter', ['Humaira Kabir Ahona']],
-  ['BONGBONDHU', 'M KH TAMIM', ['Md Jahidul Islam Roni']],
+  ['DeshBondhu', 'M KH TAMIM', ['Md Jahidul Islam Roni']],
   ['AETHRIX', 'Md. Sakibul Islam Sakib', ['Peal Chowdhury', 'Tisha Barua', 'Brinti Saha']],
   ['Neural Nexus 34', 'Jahid Hasan', ['Nila Mone Das']],
   ['two in trouble', 'Mynul Islam', ['Mamun ur Rashid']],
